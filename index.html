@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Accent Battle · концепт для Oki</title>
+  <meta name="description" content="Скажи фразу, получи оценку акцента и брось вызов другу." />
+  <meta property="og:title" content="Accent Battle — побьёшь мой акцент?" />
+  <meta property="og:description" content="Скажи фразу на английском, AI оценит произношение. Брось вызов другу." />
+  <meta name="theme-color" content="#120d24" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="app">
+
+    <!-- Экран 1: старт -->
+    <section id="screen-start" class="screen active">
+      <div id="challenge-banner" class="banner hidden"></div>
+
+      <div class="mascot" aria-hidden="true">
+        <div class="ear left"></div><div class="ear right"></div>
+        <div class="face"><span class="eye"></span><span class="eye"></span><span class="mouth"></span></div>
+      </div>
+
+      <h1>Accent <span class="accent">Battle</span></h1>
+      <p class="lead">Скажи фразу на английском. AI оценит акцент, покажет, на каких звуках ты спотыкаешься, — и даст ссылку, чтобы вызвать друга.</p>
+
+      <h2 class="label">Выбери фразу</h2>
+      <div id="phrase-list" class="phrase-list"></div>
+
+      <button id="btn-go" class="btn primary big">Поехали 🎤</button>
+      <p class="fineprint">Концепт-демо growth-фичи для Oki. Работает в Chrome и Safari.</p>
+    </section>
+
+    <!-- Экран 2: запись -->
+    <section id="screen-record" class="screen">
+      <button class="back" data-go="start">← назад</button>
+      <p class="label">Прочитай вслух</p>
+      <p id="target-phrase" class="target"></p>
+
+      <button id="btn-mic" class="mic" aria-label="Начать запись">
+        <span class="mic-icon">🎤</span>
+      </button>
+      <p id="mic-hint" class="hint">Нажми и говори</p>
+      <p id="live-transcript" class="live"></p>
+
+      <div id="fallback" class="fallback hidden">
+        <p>Твой браузер не поддерживает распознавание речи. Открой в Chrome или Safari — или проверь логику в демо-режиме: напечатай, что «сказал».</p>
+        <input id="fallback-input" type="text" placeholder="например: three free throws through the window" />
+        <button id="btn-fallback" class="btn primary">Оценить</button>
+      </div>
+    </section>
+
+    <!-- Экран 3: результат -->
+    <section id="screen-result" class="screen">
+      <button class="back" data-go="start">← другая фраза</button>
+
+      <div id="versus" class="versus hidden"></div>
+
+      <div class="score-ring">
+        <svg viewBox="0 0 120 120">
+          <circle cx="60" cy="60" r="52" class="ring-bg" />
+          <circle cx="60" cy="60" r="52" class="ring-fg" id="ring-fg" />
+        </svg>
+        <div class="score-num"><span id="score">0</span><small>/100</small></div>
+      </div>
+      <p id="rank" class="rank"></p>
+
+      <p class="label">Как ты это сказал</p>
+      <p id="word-map" class="word-map"></p>
+      <p class="legend"><span class="w ok">чисто</span><span class="w close">почти</span><span class="w miss">мимо</span></p>
+
+      <div id="tip" class="tip"></div>
+
+      <div class="share-box">
+        <label for="name-input" class="label">Твоё имя для вызова</label>
+        <input id="name-input" type="text" maxlength="20" placeholder="Жасмин" />
+        <div class="row">
+          <button id="btn-share" class="btn primary">Вызвать друга ⚔️</button>
+          <button id="btn-card" class="btn ghost">Карточка в сторис</button>
+        </div>
+        <p id="share-status" class="hint"></p>
+      </div>
+
+      <div class="board">
+        <p class="label">Друзья на этой неделе</p>
+        <ol id="leaderboard"></ol>
+      </div>
+
+      <div class="row">
+        <button id="btn-retry" class="btn ghost">Ещё раз</button>
+        <a id="btn-oki" class="btn primary" href="https://apps.apple.com/app/id6748310130" target="_blank" rel="noopener">Прокачать звук в Oki</a>
+      </div>
+    </section>
+
+  </main>
+
+  <canvas id="card-canvas" width="1080" height="1920" class="hidden"></canvas>
+  <script src="app.js"></script>
+</body>
+</html>
